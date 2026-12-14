@@ -1,0 +1,21 @@
+name = "hangul-path-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# 允许访问的前端地址（逗号分隔），例如 "https://korean.example.com"；留空则允许任意来源
+ALLOWED_ORIGIN = ""
+# 每日 AI 调用上限
+AI_DAILY_LIMIT = "50"
+# 可选：覆盖模型名称
+# MODEL = "claude-sonnet-5-5"
+
+# 创建数据库：npx wrangler d1 create hangul-path，把返回的 database_id 填到下面
+[[d1_databases]]
+binding = "DB"
+database_name = "hangul-path"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# 密钥用命令设置（不要写进这个文件）：
+#   npx wrangler secret put APP_TOKEN
+#   npx wrangler secret put ANTHROPIC_API_KEY

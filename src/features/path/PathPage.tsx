@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { lessonsOf, stages } from '../../content';
 import { stageProgress, type LessonState } from '../../domain/progress';
-import { useLessonStates } from '../../app/hooks';
+import { useLessonStates, usePassedGates } from '../../app/hooks';
+import { GATES } from '../../domain/exam';
 import { Badge, Card, Page, ProgressBar, cx } from '../../shared/ui';
 
 const STATE_STYLE: Record<LessonState, string> = {
@@ -13,13 +14,29 @@ const STATE_STYLE: Record<LessonState, string> = {
 
 export default function PathPage() {
   const states = useLessonStates();
+  const passed = usePassedGates();
   return (
     <Page title="学习路线">
       <p className="mb-5 text-slate-600 dark:text-slate-300">
         从零到 TOPIK II 6 级共 8 个阶段。每课完成后，生词和语法自动进入复习。
-        <Link to="/hangul" className="ml-1 text-blue-600">字母学习器</Link> ·
-        <Link to="/pronunciation" className="ml-1 text-blue-600">发音规则</Link>
+        每个阶段末要出关才解锁下一阶段。
       </p>
+      <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {[
+          ['/hangul', '字母学习器'],
+          ['/pronunciation', '发音规则'],
+          ['/reading', '分级阅读'],
+          ['/listening', '分级听力'],
+          ['/writing', '写作训练'],
+          ['/exam', 'TOPIK 模考'],
+          ['/hanja', '汉字词根'],
+          ['/chat', 'AI 陪练'],
+        ].map(([to, label]) => (
+          <Link key={to} to={to} className="rounded-lg bg-white px-3 py-2 text-center ring-1 ring-slate-200 hover:ring-blue-400 dark:bg-slate-900 dark:ring-slate-700">
+            {label}
+          </Link>
+        ))}
+      </div>
       <div className="space-y-4">
         {stages.map((stage) => {
           const ls = lessonsOf(stage.id);
@@ -33,7 +50,16 @@ export default function PathPage() {
                 <span className="ml-auto text-sm text-slate-500">{stage.period}</span>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-300">目标：{stage.goal}</p>
-              <p className="mb-3 text-sm text-slate-600 dark:text-slate-300">出关：{stage.gate}</p>
+              <p className="mb-3 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
+                出关：{GATES[stage.id].label}
+                {passed.has(stage.id) ? (
+                  <Badge className="bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300">已出关</Badge>
+                ) : (
+                  <Link to={`/gate/${stage.id}`} className="text-blue-600">
+                    去出关 →
+                  </Link>
+                )}
+              </p>
               {total > 0 ? (
                 <>
                   <div className="mb-3 flex items-center gap-3">

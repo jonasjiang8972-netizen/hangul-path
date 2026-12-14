@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { ContentBundle } from '../src/content/schema';
@@ -11,6 +11,7 @@ function readJson(path: string): unknown {
 
 function readDir(sub: string): unknown[] {
   const dir = join(CONTENT_DIR, sub);
+  if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((f) => f.endsWith('.json'))
     .sort()
@@ -28,5 +29,8 @@ export function loadRawContent(): ContentBundle {
       ...readDir('grammar'),
     ],
     lessons: readDir('lessons'),
+    passages: readDir('passages'),
+    writing: existsSync(join(CONTENT_DIR, 'writing.json')) ? readJson(join(CONTENT_DIR, 'writing.json')) : [],
+    exams: readDir('exams'),
   } as ContentBundle;
 }

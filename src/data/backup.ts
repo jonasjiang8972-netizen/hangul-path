@@ -2,7 +2,7 @@ import { db, type HangulDB } from './db';
 
 export const BACKUP_SCHEMA = 1;
 
-const TABLES = ['cards', 'reviewLogs', 'attempts', 'mistakes', 'lessonProgress', 'studyDays', 'settings'] as const;
+export const TABLES = ['cards', 'reviewLogs', 'attempts', 'mistakes', 'lessonProgress', 'studyDays', 'settings', 'gates', 'examResults', 'writings', 'passageProgress'] as const;
 type TableName = (typeof TABLES)[number];
 
 export interface Backup {
@@ -29,6 +29,17 @@ export async function importAll(data: unknown, database: HangulDB = db): Promise
   await database.transaction('rw', TABLES.map((t) => database.table(t)), async () => {
     for (const name of TABLES) {
       const list = b.tables![name];
+      // 同步用的服务器设置保留在本机，不被备份覆盖
+      if (name === 'settings') {
+        const local = await database.table('settings').get('main');
+        await database.table('settings').clear();
+        if (Array.isArray(list) && list.length) {
+          const [s] = list as Record<string, unknown>[];
+          await database.table('settings').put({ ...s, serverUrl: local?.serverUrl ?? '', serverToken: local?.serverToken ?? '', deviceId: local?.deviceId ?? '' });
+          rows++;
+        }
+        continue;
+      }
       await database.table(name).clear();
       if (Array.isArray(list) && list.length) {
         await database.table(name).bulkAdd(list);

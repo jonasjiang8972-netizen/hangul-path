@@ -1,0 +1,19 @@
+[
+  { "id": "w-L2-001", "kind": "word", "stage": "L2", "ko": "시장", "zh": "市场", "pos": "名", "hanja": "市場" },
+  { "id": "w-L2-002", "kind": "word", "stage": "L2", "ko": "가다", "zh": "去", "pos": "动", "example": { "ko": "시장에 갔어요.", "zh": "去了市场。" } },
+  { "id": "w-L2-003", "kind": "word", "stage": "L2", "ko": "사다", "zh": "买", "pos": "动", "example": { "ko": "과일을 샀어요.", "zh": "买了水果。" } },
+  { "id": "w-L2-004", "kind": "word", "stage": "L2", "ko": "과일", "zh": "水果", "pos": "名" },
+  { "id": "w-L2-005", "kind": "word", "stage": "L2", "ko": "옷", "zh": "衣服", "pos": "名" },
+  { "id": "w-L2-006", "kind": "word", "stage": "L2", "ko": "집", "zh": "家；房子", "pos": "名" },
+  { "id": "w-L2-007", "kind": "word", "stage": "L2", "ko": "쉬다", "zh": "休息", "pos": "动", "example": { "ko": "집에서 쉬었어요.", "zh": "在家休息了。" } },
+  { "id": "w-L2-008", "kind": "word", "stage": "L2", "ko": "어제", "zh": "昨天", "pos": "名" },
+
+  { "id": "w-L2-009", "kind": "word", "stage": "L2", "ko": "내일", "zh": "明天", "pos": "名", "hanja": "來日" },
+  { "id": "w-L2-010", "kind": "word", "stage": "L2", "ko": "도서관", "zh": "图书馆", "pos": "名", "hanja": "圖書館" },
+  { "id": "w-L2-011", "kind": "word", "stage": "L2", "ko": "운동하다", "zh": "运动、锻炼", "pos": "动", "hanja": "運動" },
+  { "id": "w-L2-012", "kind": "word", "stage": "L2", "ko": "오늘", "zh": "今天", "pos": "名" },
+  { "id": "w-L2-013", "kind": "word", "stage": "L2", "ko": "날씨", "zh": "天气", "pos": "名", "example": { "ko": "오늘 날씨가 좋아요.", "zh": "今天天气好。" } },
+  { "id": "w-L2-014", "kind": "word", "stage": "L2", "ko": "좋다", "zh": "好", "pos": "形" },
+  { "id": "w-L2-015", "kind": "word", "stage": "L2", "ko": "덥다", "zh": "热", "pos": "形", "example": { "ko": "여름은 더워요.", "zh": "夏天很热。" } },
+  { "id": "w-L2-016", "kind": "word", "stage": "L2", "ko": "춥다", "zh": "冷", "pos": "形", "example": { "ko": "오늘은 추워요.", "zh": "今天很冷。" } }
+]

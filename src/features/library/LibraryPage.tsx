@@ -3,6 +3,7 @@ import { items, itemFront, itemMeaning, itemSpeech, lessonOfItem, stages } from 
 import type { Item, StageId } from '../../content/schema';
 import { MASTERY_LABEL, type Mastery } from '../../domain/srs';
 import { useMasteryMap } from '../../app/hooks';
+import { Link } from 'react-router-dom';
 import { Badge, Card, Empty, Ko, MASTERY_STYLE, Page, PlayButton, cx } from '../../shared/ui';
 
 type Kind = 'word' | 'grammar' | 'hangul';
@@ -30,7 +31,7 @@ export default function LibraryPage() {
   const select = 'rounded-lg bg-white px-3 py-2 ring-1 ring-slate-300 dark:bg-slate-800 dark:ring-slate-600';
 
   return (
-    <Page title="词库">
+    <Page title="词库" actions={<Link to="/hanja" className="text-sm text-blue-600">汉字词根 →</Link>}>
       <p className="mb-4 text-sm text-slate-500">全部内容由站点内置，随课程自动解锁并进入复习。</p>
       <div className="mb-4 flex flex-wrap gap-2">
         {(Object.keys(KIND_LABEL) as Kind[]).map((k) => (

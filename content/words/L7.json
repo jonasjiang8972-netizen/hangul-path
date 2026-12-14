@@ -1,0 +1,25 @@
+[
+  { "id": "w-L7-001", "kind": "word", "stage": "L7", "ko": "사고", "zh": "思维、思考", "pos": "名", "hanja": "思考" },
+  { "id": "w-L7-002", "kind": "word", "stage": "L7", "ko": "결정하다", "zh": "决定", "pos": "动", "hanja": "決定" },
+  { "id": "w-L7-003", "kind": "word", "stage": "L7", "ko": "논쟁", "zh": "争论", "pos": "名", "hanja": "論爭" },
+  { "id": "w-L7-004", "kind": "word", "stage": "L7", "ko": "영향을 미치다", "zh": "产生影响", "pos": "词组", "hanja": "影響" },
+  { "id": "w-L7-005", "kind": "word", "stage": "L7", "ko": "부정하다", "zh": "否认、否定", "pos": "动", "hanja": "否定" },
+  { "id": "w-L7-006", "kind": "word", "stage": "L7", "ko": "범위", "zh": "范围", "pos": "名", "hanja": "範圍" },
+  { "id": "w-L7-007", "kind": "word", "stage": "L7", "ko": "인정하다", "zh": "承认、认可", "pos": "动", "hanja": "認定" },
+  { "id": "w-L7-008", "kind": "word", "stage": "L7", "ko": "여전히", "zh": "依然、仍然", "pos": "副", "hanja": "如前-" },
+  { "id": "w-L7-009", "kind": "word", "stage": "L7", "ko": "틀", "zh": "框架、框子", "pos": "名" },
+  { "id": "w-L7-010", "kind": "word", "stage": "L7", "ko": "공감하다", "zh": "产生共鸣、认同", "pos": "动", "hanja": "共感" },
+  { "id": "w-L7-011", "kind": "word", "stage": "L7", "ko": "수단", "zh": "手段", "pos": "名", "hanja": "手段" },
+  { "id": "w-L7-012", "kind": "word", "stage": "L7", "ko": "그치다", "zh": "停止；止于", "pos": "动" },
+
+  { "id": "w-L7-013", "kind": "word", "stage": "L7", "ko": "속담", "zh": "俗语、谚语", "pos": "名", "hanja": "俗談" },
+  { "id": "w-L7-014", "kind": "word", "stage": "L7", "ko": "세월", "zh": "岁月", "pos": "名", "hanja": "歲月" },
+  { "id": "w-L7-015", "kind": "word", "stage": "L7", "ko": "지혜", "zh": "智慧", "pos": "名", "hanja": "智慧" },
+  { "id": "w-L7-016", "kind": "word", "stage": "L7", "ko": "담다", "zh": "装、盛；包含", "pos": "动" },
+  { "id": "w-L7-017", "kind": "word", "stage": "L7", "ko": "곱다", "zh": "美好、温和", "pos": "形" },
+  { "id": "w-L7-018", "kind": "word", "stage": "L7", "ko": "뜻", "zh": "意思、含义", "pos": "名" },
+  { "id": "w-L7-019", "kind": "word", "stage": "L7", "ko": "상처", "zh": "伤口；伤害", "pos": "名", "hanja": "傷處" },
+  { "id": "w-L7-020", "kind": "word", "stage": "L7", "ko": "맥락", "zh": "脉络、语境", "pos": "名", "hanja": "脈絡" },
+  { "id": "w-L7-021", "kind": "word", "stage": "L7", "ko": "가치관", "zh": "价值观", "pos": "名", "hanja": "價値觀" },
+  { "id": "w-L7-022", "kind": "word", "stage": "L7", "ko": "가는 말이 고와야 오는 말이 곱다", "zh": "（俗语）去言美，来言美；你对人客气，别人才对你客气", "pos": "词组" }
+]

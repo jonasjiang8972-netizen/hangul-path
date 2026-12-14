@@ -1,8 +1,8 @@
-import type { ContentBundle, Item, Lesson, Stage, StageId } from './schema';
+import type { ContentBundle, Item, Lesson, MockExam, Passage, Stage, StageId, WritingTask } from './schema';
 
 // 构建时把 content/ 下的 JSON 打包进来。内容按阶段增长后可改为按阶段懒加载。
 const one = import.meta.glob<unknown[]>('/content/*.json', { eager: true, import: 'default' });
-const many = import.meta.glob<unknown[]>('/content/{words,grammar,lessons}/*.json', { eager: true, import: 'default' });
+const many = import.meta.glob<unknown[]>('/content/{words,grammar,lessons,passages,exams}/*.json', { eager: true, import: 'default' });
 
 const pick = (prefix: string, src: Record<string, unknown[]>) =>
   Object.keys(src)
@@ -15,11 +15,21 @@ const bundle = {
   stages: one['/content/stages.json'],
   items: [...one['/content/hangul.json'], ...one['/content/rules.json'], ...pick('/content/words/', many), ...pick('/content/grammar/', many)],
   lessons: pick('/content/lessons/', many),
+  passages: pick('/content/passages/', many),
+  writing: one['/content/writing.json'] ?? [],
+  exams: pick('/content/exams/', many),
 } as ContentBundle;
 
 export const stages: Stage[] = bundle.stages;
 export const lessons: Lesson[] = bundle.lessons.map((l) => ({ ...l, grammar: l.grammar ?? [] }));
 export const items: Item[] = bundle.items;
+
+export const passages: Passage[] = bundle.passages;
+export const writingTasks: WritingTask[] = bundle.writing;
+export const exams: MockExam[] = bundle.exams.map((e) => ({ ...e, writing: e.writing ?? [] }));
+export const getPassage = (id: string) => passages.find((p) => p.id === id);
+export const getWritingTask = (id: string) => writingTasks.find((w) => w.id === id);
+export const getExam = (id: string) => exams.find((e) => e.id === id);
 
 const itemMap = new Map(items.map((i) => [i.id, i]));
 const lessonMap = new Map(lessons.map((l) => [l.id, l]));

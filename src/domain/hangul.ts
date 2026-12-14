@@ -58,3 +58,26 @@ export function diffChars(input: string, answer: string): { ch: string; ok: bool
   const b = [...normalizeAnswer(input)];
   return a.map((ch, i) => ({ ch, ok: b[i] === ch }));
 }
+
+/** 编辑距离 */
+export function levenshtein(a: string, b: string): number {
+  const x = [...a];
+  const y = [...b];
+  let prev = Array.from({ length: y.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= x.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= y.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[y.length];
+}
+
+/** 跟读相似度 0–1（忽略空格标点） */
+export function similarity(said: string, target: string): number {
+  const a = normalizeAnswer(said);
+  const b = normalizeAnswer(target);
+  if (!b.length) return 0;
+  return Math.max(0, 1 - levenshtein(a, b) / Math.max(a.length, b.length));
+}

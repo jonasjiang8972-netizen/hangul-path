@@ -1,0 +1,23 @@
+[
+  { "id": "w-L4-001", "kind": "word", "stage": "L4", "ko": "요즘", "zh": "最近、这些天", "pos": "名" },
+  { "id": "w-L4-002", "kind": "word", "stage": "L4", "ko": "일회용", "zh": "一次性", "pos": "名", "hanja": "一回用" },
+  { "id": "w-L4-003", "kind": "word", "stage": "L4", "ko": "사용하다", "zh": "使用", "pos": "动", "hanja": "使用" },
+  { "id": "w-L4-004", "kind": "word", "stage": "L4", "ko": "줄다", "zh": "减少", "pos": "动", "example": { "ko": "사용하는 사람이 줄었습니다.", "zh": "使用的人减少了。" } },
+  { "id": "w-L4-005", "kind": "word", "stage": "L4", "ko": "매장", "zh": "卖场、店内", "pos": "名", "hanja": "賣場" },
+  { "id": "w-L4-006", "kind": "word", "stage": "L4", "ko": "대신", "zh": "代替", "pos": "名", "hanja": "代身", "example": { "ko": "일회용 컵 대신 머그잔을 사용합니다.", "zh": "用马克杯代替一次性杯子。" } },
+  { "id": "w-L4-007", "kind": "word", "stage": "L4", "ko": "가져오다", "zh": "带来", "pos": "动" },
+  { "id": "w-L4-008", "kind": "word", "stage": "L4", "ko": "할인", "zh": "打折", "pos": "名", "hanja": "割引" },
+  { "id": "w-L4-009", "kind": "word", "stage": "L4", "ko": "습관", "zh": "习惯", "pos": "名", "hanja": "習慣" },
+  { "id": "w-L4-010", "kind": "word", "stage": "L4", "ko": "환경", "zh": "环境", "pos": "名", "hanja": "環境" },
+  { "id": "w-L4-011", "kind": "word", "stage": "L4", "ko": "지키다", "zh": "保护；遵守", "pos": "动", "example": { "ko": "환경을 지켜야 합니다.", "zh": "必须保护环境。" } },
+
+  { "id": "w-L4-012", "kind": "word", "stage": "L4", "ko": "근처", "zh": "附近", "pos": "名", "hanja": "近處" },
+  { "id": "w-L4-013", "kind": "word", "stage": "L4", "ko": "방", "zh": "房间", "pos": "名", "hanja": "房" },
+  { "id": "w-L4-014", "kind": "word", "stage": "L4", "ko": "구하다", "zh": "找、寻求", "pos": "动", "hanja": "求" },
+  { "id": "w-L4-015", "kind": "word", "stage": "L4", "ko": "가깝다", "zh": "近", "pos": "形", "example": { "ko": "지하철역에서 가까워요.", "zh": "离地铁站近。" } },
+  { "id": "w-L4-016", "kind": "word", "stage": "L4", "ko": "조용하다", "zh": "安静", "pos": "形" },
+  { "id": "w-L4-017", "kind": "word", "stage": "L4", "ko": "월세", "zh": "月租", "pos": "名", "hanja": "月貰" },
+  { "id": "w-L4-018", "kind": "word", "stage": "L4", "ko": "관리비", "zh": "管理费（物业费）", "pos": "名", "hanja": "管理費" },
+  { "id": "w-L4-019", "kind": "word", "stage": "L4", "ko": "따로", "zh": "另外、单独", "pos": "副" },
+  { "id": "w-L4-020", "kind": "word", "stage": "L4", "ko": "시끄럽다", "zh": "吵闹", "pos": "形" }
+]

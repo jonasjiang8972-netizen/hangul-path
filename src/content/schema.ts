@@ -83,23 +83,87 @@ export const Item = z.discriminatedUnion('kind', [HangulItem, WordItem, GrammarI
 export type Item = z.infer<typeof Item>;
 
 export const DialogueLine = z.object({ speaker: z.string(), ko: z.string(), zh: z.string() });
+export type DialogueLine = z.infer<typeof DialogueLine>;
 
 export const Lesson = z.object({
   id: z.string().regex(/^L[0-7]-\d{2}$/),
   stage: StageId,
   title: z.string(),
-  kind: z.enum(['hangul', 'dialogue']),
+  /** hangul：字母课；dialogue：对话课文；text：文章课文（中高级） */
+  kind: z.enum(['hangul', 'dialogue', 'text']),
   intro: z.string(),
   dialogue: z.array(DialogueLine).optional(),
+  text: z.array(Sentence).optional(),
   items: z.array(z.string()).min(1),
   grammar: z.array(z.string()).default([]),
 });
 export type Lesson = z.infer<typeof Lesson>;
 
+/** 四选一（或二选一）选择题，answer 为正确选项的下标 */
+export const Choice = z.object({
+  prompt: z.string(),
+  options: z.array(z.string()).min(2).max(4),
+  answer: z.number().int().min(0),
+  explain: z.string().optional(),
+});
+export type Choice = z.infer<typeof Choice>;
+
+/** 分级阅读 / 分级听力篇目 */
+export const Passage = z.object({
+  id: z.string().regex(/^p-L[0-7]-[rl]\d{2}$/),
+  type: z.enum(['reading', 'listening']),
+  stage: StageId,
+  title: z.string(),
+  genre: z.string(),
+  text: z.array(Sentence).optional(),
+  script: z.array(DialogueLine).optional(),
+  questions: z.array(Choice).min(1),
+});
+export type Passage = z.infer<typeof Passage>;
+
+/** TOPIK II 写作题：51、52 句子填空；53 图表说明文；54 论述文 */
+export const WritingTask = z.object({
+  id: z.string().regex(/^wt-5[1-4]-\d{2}$/),
+  type: z.union([z.literal(51), z.literal(52), z.literal(53), z.literal(54)]),
+  stage: StageId,
+  instruction: z.string(),
+  material: z.string(),
+  chart: z
+    .object({ title: z.string(), unit: z.string(), data: z.array(z.object({ label: z.string(), value: z.number() })).min(2) })
+    .optional(),
+  minChars: z.number().int().optional(),
+  maxChars: z.number().int().optional(),
+  points: z.number().int(),
+  model: z.string(),
+  rubric: z.array(z.string()).min(1),
+});
+export type WritingTask = z.infer<typeof WritingTask>;
+
+export const ExamQuestion = Choice.extend({
+  id: z.string(),
+  material: z.string().optional(),
+  script: z.array(DialogueLine).optional(),
+});
+export type ExamQuestion = z.infer<typeof ExamQuestion>;
+
+export const MockExam = z.object({
+  id: z.string().regex(/^exam-[a-z0-9-]+$/),
+  level: z.enum(['TOPIK I', 'TOPIK II']),
+  title: z.string(),
+  minutes: z.number().int().positive(),
+  listening: z.array(ExamQuestion).min(1),
+  reading: z.array(ExamQuestion).min(1),
+  writing: z.array(z.string()).default([]),
+});
+export type MockExam = z.infer<typeof MockExam>;
+
 export const ContentBundle = z.object({
   stages: z.array(Stage),
   items: z.array(Item),
   lessons: z.array(Lesson),
+  passages: z.array(Passage).default([]),
+  writing: z.array(WritingTask).default([]),
+  exams: z.array(MockExam).default([]),
 });
 export type ContentBundle = z.infer<typeof ContentBundle>;
 
@@ -139,6 +203,9 @@ export function checkContent(bundle: ContentBundle): ContentIssue[] {
     if (lesson.kind === 'dialogue' && !lesson.dialogue?.length) {
       issues.push({ level: 'error', message: `对话课 ${lesson.id} 缺少课文` });
     }
+    if (lesson.kind === 'text' && !lesson.text?.length) {
+      issues.push({ level: 'error', message: `文章课 ${lesson.id} 缺少课文` });
+    }
   }
   for (const item of bundle.items) {
     if ((item.kind === 'word' || item.kind === 'grammar' || item.kind === 'hangul') && !used.has(item.id)) {
@@ -149,6 +216,39 @@ export function checkContent(bundle: ContentBundle): ContentIssue[] {
         if (!d.options.includes(d.a)) issues.push({ level: 'error', message: `语法 ${item.id} 的练习答案不在选项中：${d.a}` });
       }
     }
+  }
+  const checkChoice = (where: string, c: Choice) => {
+    if (c.answer >= c.options.length) issues.push({ level: 'error', message: `${where} 的答案下标超出选项范围` });
+    if (new Set(c.options).size !== c.options.length) issues.push({ level: 'error', message: `${where} 有重复选项` });
+  };
+  const seen = new Set<string>();
+  const unique = (id: string) => {
+    if (seen.has(id)) issues.push({ level: 'error', message: `重复的 ID：${id}` });
+    seen.add(id);
+  };
+  for (const p of bundle.passages) {
+    unique(p.id);
+    if (p.type === 'reading' && !p.text?.length) issues.push({ level: 'error', message: `阅读 ${p.id} 缺少正文` });
+    if (p.type === 'listening' && !p.script?.length) issues.push({ level: 'error', message: `听力 ${p.id} 缺少脚本` });
+    if (p.id.split('-')[1] !== p.stage) issues.push({ level: 'error', message: `篇目 ${p.id} 的阶段不一致` });
+    p.questions.forEach((q, i) => checkChoice(`${p.id} 第 ${i + 1} 题`, q));
+  }
+  const tasks = new Set<string>();
+  for (const w of bundle.writing) {
+    unique(w.id);
+    tasks.add(w.id);
+    if (w.id.slice(3, 5) !== String(w.type)) issues.push({ level: 'error', message: `写作题 ${w.id} 的题型不一致` });
+    if (w.type === 53 && !w.chart) issues.push({ level: 'error', message: `53 题 ${w.id} 缺少图表数据` });
+  }
+  for (const e of bundle.exams) {
+    unique(e.id);
+    for (const q of [...e.listening, ...e.reading]) {
+      unique(`${e.id}/${q.id}`);
+      checkChoice(`${e.id}/${q.id}`, q);
+    }
+    for (const q of e.listening) if (!q.script?.length) issues.push({ level: 'error', message: `${e.id}/${q.id} 听力题缺少脚本` });
+    if (e.level === 'TOPIK I' && e.writing.length) issues.push({ level: 'error', message: `${e.id}：TOPIK I 没有写作` });
+    for (const id of e.writing) if (!tasks.has(id)) issues.push({ level: 'error', message: `${e.id} 引用了不存在的写作题 ${id}` });
   }
   return issues;
 }

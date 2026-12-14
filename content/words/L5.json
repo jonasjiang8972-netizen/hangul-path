@@ -1,0 +1,20 @@
+[
+  { "id": "w-L5-001", "kind": "word", "stage": "L5", "ko": "재택근무", "zh": "居家办公、远程办公", "pos": "名", "hanja": "在宅勤務" },
+  { "id": "w-L5-002", "kind": "word", "stage": "L5", "ko": "늘다", "zh": "增加", "pos": "动", "example": { "ko": "재택근무가 늘고 있다.", "zh": "居家办公正在增加。" } },
+  { "id": "w-L5-003", "kind": "word", "stage": "L5", "ko": "출퇴근", "zh": "上下班", "pos": "名", "hanja": "出退勤" },
+  { "id": "w-L5-004", "kind": "word", "stage": "L5", "ko": "효율적", "zh": "高效的", "pos": "名", "hanja": "效率的" },
+  { "id": "w-L5-005", "kind": "word", "stage": "L5", "ko": "교통비", "zh": "交通费", "pos": "名", "hanja": "交通費" },
+  { "id": "w-L5-006", "kind": "word", "stage": "L5", "ko": "아끼다", "zh": "节省、珍惜", "pos": "动" },
+  { "id": "w-L5-007", "kind": "word", "stage": "L5", "ko": "동료", "zh": "同事", "pos": "名", "hanja": "同僚" },
+  { "id": "w-L5-008", "kind": "word", "stage": "L5", "ko": "의사소통", "zh": "沟通", "pos": "名", "hanja": "意思疏通" },
+  { "id": "w-L5-009", "kind": "word", "stage": "L5", "ko": "정기적", "zh": "定期的", "pos": "名", "hanja": "定期的" },
+  { "id": "w-L5-010", "kind": "word", "stage": "L5", "ko": "업무", "zh": "业务、工作", "pos": "名", "hanja": "業務" },
+
+  { "id": "w-L5-011", "kind": "word", "stage": "L5", "ko": "회의", "zh": "会议", "pos": "名", "hanja": "會議" },
+  { "id": "w-L5-012", "kind": "word", "stage": "L5", "ko": "의견", "zh": "意见", "pos": "名", "hanja": "意見" },
+  { "id": "w-L5-013", "kind": "word", "stage": "L5", "ko": "다들", "zh": "大家", "pos": "副" },
+  { "id": "w-L5-014", "kind": "word", "stage": "L5", "ko": "눈치를 보다", "zh": "看（别人）脸色", "pos": "词组", "example": { "ko": "다들 눈치만 보고 있어요.", "zh": "大家都在看别人的脸色。" } },
+  { "id": "w-L5-015", "kind": "word", "stage": "L5", "ko": "먼저", "zh": "先、首先", "pos": "副" },
+  { "id": "w-L5-016", "kind": "word", "stage": "L5", "ko": "제안하다", "zh": "提议、建议", "pos": "动", "hanja": "提案" },
+  { "id": "w-L5-017", "kind": "word", "stage": "L5", "ko": "백지장도 맞들면 낫다", "zh": "（俗语）一张白纸两人抬也更轻松；众人拾柴火焰高", "pos": "词组", "hanja": "白紙張" }
+]

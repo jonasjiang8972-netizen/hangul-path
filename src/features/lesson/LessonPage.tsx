@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { getLesson, lessonItems, lessons } from '../../content';
 import type { GrammarItem, HangulItem, Item, Lesson, WordItem } from '../../content/schema';
@@ -8,6 +8,8 @@ import { useLessonProgress, useSettings } from '../../app/hooks';
 import { Badge, Button, Card, Ko, Page, PlayButton, cx } from '../../shared/ui';
 import { pronounce, toRoman } from '../../domain/hangul';
 import QuizRunner, { type QuizResult } from './QuizRunner';
+import Recorder from '../../shared/Recorder';
+import { speakLines, stopSpeaking } from '../../shared/audio';
 
 type Step = 'dialogue' | 'letters' | 'words' | 'grammar' | 'practice' | 'quiz' | 'done';
 const STEP_LABEL: Record<Step, string> = {
@@ -27,24 +29,40 @@ function stepsOf(lesson: Lesson): Step[] {
 
 function Dialogue({ lesson }: { lesson: Lesson }) {
   const [showZh, setShowZh] = useState(true);
+  const [active, setActive] = useState(-1);
+  const [shadow, setShadow] = useState<number | null>(null);
+  const lines = lesson.kind === 'text' ? (lesson.text ?? []).map((t) => ({ speaker: '', ...t })) : (lesson.dialogue ?? []);
+  useEffect(() => () => stopSpeaking(), []);
   return (
     <Card>
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-semibold">课文</h2>
-        <button type="button" className="text-sm text-blue-600" onClick={() => setShowZh((v) => !v)}>
-          {showZh ? '隐藏中文' : '显示中文'}
-        </button>
+        <div className="flex gap-3 text-sm">
+          <button type="button" className="text-blue-600" onClick={() => (active >= 0 ? stopSpeaking() : void speakLines(lines, setActive))}>
+            {active >= 0 ? '停止' : '播放全文'}
+          </button>
+          <button type="button" className="text-blue-600" onClick={() => setShowZh((v) => !v)}>
+            {showZh ? '隐藏中文' : '显示中文'}
+          </button>
+        </div>
       </div>
       <ul className="space-y-3">
-        {lesson.dialogue?.map((line, i) => (
-          <li key={i} className="flex items-start gap-3">
+        {lines.map((line, i) => (
+          <li key={i} className={cx('flex items-start gap-3 rounded-lg p-1', active === i && 'bg-blue-50 dark:bg-blue-950')}>
             <PlayButton text={line.ko} size="sm" className="mt-1" />
-            <div>
+            <div className="min-w-0 flex-1">
               <div>
-                <Ko className="mr-2 text-sm text-slate-500">{line.speaker}</Ko>
+                {line.speaker && <Ko className="mr-2 text-sm text-slate-500">{line.speaker}</Ko>}
                 <Ko className="text-xl">{line.ko}</Ko>
               </div>
               {showZh && <div className="text-slate-600 dark:text-slate-400">{line.zh}</div>}
+              {shadow === i ? (
+                <Recorder text={line.ko} compact />
+              ) : (
+                <button type="button" className="mt-0.5 text-xs text-slate-500 hover:text-blue-600" onClick={() => setShadow(i)}>
+                  跟读这一句
+                </button>
+              )}
             </div>
           </li>
         ))}

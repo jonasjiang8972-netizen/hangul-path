@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "npm run validate && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p worker/tsconfig.json",
     "test": "vitest run",
     "validate": "tsx scripts/validate-content.ts",
     "gen-audio": "tsx scripts/gen-audio.ts"

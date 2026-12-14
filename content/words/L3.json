@@ -1,0 +1,21 @@
+[
+  { "id": "w-L3-001", "kind": "word", "stage": "L3", "ko": "왜", "zh": "为什么", "pos": "副" },
+  { "id": "w-L3-002", "kind": "word", "stage": "L3", "ko": "늦다", "zh": "晚、迟到", "pos": "形", "example": { "ko": "왜 늦었어요?", "zh": "为什么迟到了？" } },
+  { "id": "w-L3-003", "kind": "word", "stage": "L3", "ko": "길", "zh": "路", "pos": "名" },
+  { "id": "w-L3-004", "kind": "word", "stage": "L3", "ko": "막히다", "zh": "堵（车）", "pos": "动", "example": { "ko": "길이 많이 막혀요.", "zh": "路上很堵。" } },
+  { "id": "w-L3-005", "kind": "word", "stage": "L3", "ko": "많이", "zh": "很多、很", "pos": "副" },
+  { "id": "w-L3-006", "kind": "word", "stage": "L3", "ko": "일찍", "zh": "早（早点）", "pos": "副" },
+  { "id": "w-L3-007", "kind": "word", "stage": "L3", "ko": "지하철", "zh": "地铁", "pos": "名", "hanja": "地下鐵" },
+  { "id": "w-L3-008", "kind": "word", "stage": "L3", "ko": "타다", "zh": "乘坐", "pos": "动", "example": { "ko": "지하철을 타요.", "zh": "坐地铁。" } },
+  { "id": "w-L3-009", "kind": "word", "stage": "L3", "ko": "아직", "zh": "还、尚未", "pos": "副" },
+
+  { "id": "w-L3-010", "kind": "word", "stage": "L3", "ko": "이번", "zh": "这次", "pos": "名", "hanja": "-番" },
+  { "id": "w-L3-011", "kind": "word", "stage": "L3", "ko": "등산하다", "zh": "爬山", "pos": "动", "hanja": "登山" },
+  { "id": "w-L3-012", "kind": "word", "stage": "L3", "ko": "비", "zh": "雨", "pos": "名", "example": { "ko": "비가 와요.", "zh": "下雨了。" } },
+  { "id": "w-L3-013", "kind": "word", "stage": "L3", "ko": "오다", "zh": "来；（雨、雪）下", "pos": "动" },
+  { "id": "w-L3-014", "kind": "word", "stage": "L3", "ko": "어떻게", "zh": "怎么、怎样", "pos": "副" },
+  { "id": "w-L3-015", "kind": "word", "stage": "L3", "ko": "토요일", "zh": "星期六", "pos": "名", "hanja": "土曜日" },
+  { "id": "w-L3-016", "kind": "word", "stage": "L3", "ko": "산", "zh": "山", "pos": "名", "hanja": "山" },
+  { "id": "w-L3-017", "kind": "word", "stage": "L3", "ko": "입다", "zh": "穿（衣服）", "pos": "动" },
+  { "id": "w-L3-018", "kind": "word", "stage": "L3", "ko": "따뜻하다", "zh": "暖和", "pos": "形", "example": { "ko": "따뜻한 옷을 입으세요.", "zh": "请穿暖和的衣服。" } }
+]

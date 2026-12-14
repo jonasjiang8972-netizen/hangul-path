@@ -64,6 +64,44 @@ export interface StudyDayRecord {
   seconds: number;
 }
 
+/** L0/L1 出关测成绩（L2 起由模考成绩判定） */
+export interface GateRecord {
+  stage: string;
+  score: number;
+  passedAt: number;
+  updatedAt: number;
+}
+
+export interface ExamResultRecord {
+  id?: number;
+  examId: string;
+  level: 'TOPIK I' | 'TOPIK II';
+  listening: number; // 换算为 100 分制
+  reading: number;
+  writing: number | null; // TOPIK II 写作（满分 100），未评分为 null
+  total: number;
+  answers: Record<string, number>;
+  takenAt: number;
+}
+
+export interface WritingRecord {
+  id?: number;
+  taskId: string;
+  text: string;
+  chars: number;
+  score: number | null;
+  feedback?: unknown;
+  source: 'practice' | 'exam';
+  createdAt: number;
+}
+
+export interface PassageProgressRecord {
+  passageId: string;
+  correct: number;
+  total: number;
+  updatedAt: number;
+}
+
 export interface Settings {
   key: 'main';
   retention: number;
@@ -72,6 +110,14 @@ export interface Settings {
   speechRate: number;
   showRoman: boolean;
   unlockAll: boolean;
+  /** 可选后端（Cloudflare Worker）地址与访问令牌 */
+  serverUrl: string;
+  serverToken: string;
+  deviceId: string;
+  /** 上次拉取时服务器返回的时间（服务器时钟） */
+  lastSyncAt: number;
+  /** 上次推送时的本机时间 */
+  lastPushAt: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -82,6 +128,11 @@ export const DEFAULT_SETTINGS: Settings = {
   speechRate: 0.9,
   showRoman: true,
   unlockAll: false,
+  serverUrl: '',
+  serverToken: '',
+  deviceId: '',
+  lastSyncAt: 0,
+  lastPushAt: 0,
 };
 
 export class HangulDB extends Dexie {
@@ -92,6 +143,10 @@ export class HangulDB extends Dexie {
   lessonProgress!: EntityTable<LessonProgressRecord, 'lessonId'>;
   studyDays!: EntityTable<StudyDayRecord, 'date'>;
   settings!: EntityTable<Settings, 'key'>;
+  gates!: EntityTable<GateRecord, 'stage'>;
+  examResults!: EntityTable<ExamResultRecord, 'id'>;
+  writings!: EntityTable<WritingRecord, 'id'>;
+  passageProgress!: EntityTable<PassageProgressRecord, 'passageId'>;
 
   constructor(name = 'hangul-path') {
     super(name);
@@ -103,6 +158,12 @@ export class HangulDB extends Dexie {
       lessonProgress: 'lessonId, status',
       studyDays: 'date',
       settings: 'key',
+    });
+    this.version(2).stores({
+      gates: 'stage',
+      examResults: '++id, examId, takenAt',
+      writings: '++id, taskId, createdAt',
+      passageProgress: 'passageId',
     });
   }
 }

@@ -1,0 +1,24 @@
+[
+  { "id": "w-L6-001", "kind": "word", "stage": "L6", "ko": "인공지능", "zh": "人工智能", "pos": "名", "hanja": "人工知能" },
+  { "id": "w-L6-002", "kind": "word", "stage": "L6", "ko": "발전", "zh": "发展", "pos": "名", "hanja": "發展" },
+  { "id": "w-L6-003", "kind": "word", "stage": "L6", "ko": "직업", "zh": "职业", "pos": "名", "hanja": "職業" },
+  { "id": "w-L6-004", "kind": "word", "stage": "L6", "ko": "사라지다", "zh": "消失", "pos": "动" },
+  { "id": "w-L6-005", "kind": "word", "stage": "L6", "ko": "우려", "zh": "担忧", "pos": "名", "hanja": "憂慮" },
+  { "id": "w-L6-006", "kind": "word", "stage": "L6", "ko": "반드시", "zh": "一定、必定", "pos": "副" },
+  { "id": "w-L6-007", "kind": "word", "stage": "L6", "ko": "일자리", "zh": "工作岗位、就业机会", "pos": "名" },
+  { "id": "w-L6-008", "kind": "word", "stage": "L6", "ko": "감소", "zh": "减少", "pos": "名", "hanja": "減少" },
+  { "id": "w-L6-009", "kind": "word", "stage": "L6", "ko": "기존", "zh": "原有、既有", "pos": "名", "hanja": "既存" },
+  { "id": "w-L6-010", "kind": "word", "stage": "L6", "ko": "끊임없이", "zh": "不断地", "pos": "副" },
+  { "id": "w-L6-011", "kind": "word", "stage": "L6", "ko": "자세", "zh": "姿态、态度", "pos": "名", "hanja": "姿勢" },
+
+  { "id": "w-L6-012", "kind": "word", "stage": "L6", "ko": "작심삼일", "zh": "三分钟热度（决心维持不过三天）", "pos": "名", "hanja": "作心三日" },
+  { "id": "w-L6-013", "kind": "word", "stage": "L6", "ko": "새해", "zh": "新年", "pos": "名" },
+  { "id": "w-L6-014", "kind": "word", "stage": "L6", "ko": "계획", "zh": "计划", "pos": "名", "hanja": "計劃" },
+  { "id": "w-L6-015", "kind": "word", "stage": "L6", "ko": "세우다", "zh": "制定；建立", "pos": "动", "example": { "ko": "계획을 세우다", "zh": "制定计划" } },
+  { "id": "w-L6-016", "kind": "word", "stage": "L6", "ko": "포기하다", "zh": "放弃", "pos": "动", "hanja": "拋棄" },
+  { "id": "w-L6-017", "kind": "word", "stage": "L6", "ko": "결심하다", "zh": "下决心", "pos": "动", "hanja": "決心" },
+  { "id": "w-L6-018", "kind": "word", "stage": "L6", "ko": "그만두다", "zh": "停止、作罢", "pos": "动" },
+  { "id": "w-L6-019", "kind": "word", "stage": "L6", "ko": "실패하다", "zh": "失败", "pos": "动", "hanja": "失敗" },
+  { "id": "w-L6-020", "kind": "word", "stage": "L6", "ko": "목표", "zh": "目标", "pos": "名", "hanja": "目標" },
+  { "id": "w-L6-021", "kind": "word", "stage": "L6", "ko": "효과적", "zh": "有效的", "pos": "名", "hanja": "效果的" }
+]

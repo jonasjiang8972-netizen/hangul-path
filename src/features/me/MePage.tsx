@@ -6,6 +6,8 @@ import { localDate, streak } from '../../domain/date';
 import { MASTERY_LABEL, Rating, type Mastery } from '../../domain/srs';
 import { useMasteryMap, useSettings } from '../../app/hooks';
 import { Button, Card, MASTERY_STYLE, Page, cx } from '../../shared/ui';
+import { health } from '../../data/server';
+import { syncNow } from '../../data/sync';
 
 function Heatmap({ counts }: { counts: Map<string, number> }) {
   const days: { date: string; n: number }[] = [];
@@ -35,6 +37,8 @@ export default function MePage() {
   const logs = useLiveQuery(() => db.reviewLogs.where('reviewedAt').above(since).toArray(), []) ?? [];
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState('');
+  const [serverMsg, setServerMsg] = useState('');
+  const [busy, setBusy] = useState(false);
 
   const counts = new Map(days.map((d) => [d.date, d.reviews + d.newItems]));
   const active = days.filter((d) => d.reviews > 0 || d.lessons > 0).map((d) => d.date);
@@ -135,6 +139,68 @@ export default function MePage() {
           <span>解锁全部课程（跳过顺序限制）</span>
           <input type="checkbox" className="h-5 w-5" checked={settings.unlockAll} onChange={(e) => void saveSettings({ unlockAll: e.target.checked })} />
         </label>
+      </Card>
+
+      <h2 className="mt-8 mb-2 font-semibold">后端服务（可选）</h2>
+      <Card className="mb-4 space-y-3">
+        <p className="text-sm text-slate-600 dark:text-slate-300">
+          部署 worker/ 目录下的 Cloudflare Worker 后，可以使用 AI 写作批改、AI 陪练和多设备同步。地址形如 https://hangul-path-api.你的账号.workers.dev。
+        </p>
+        <label className="block">
+          <span className="text-sm">后端地址</span>
+          <input
+            value={settings.serverUrl}
+            onChange={(e) => void saveSettings({ serverUrl: e.target.value.trim() })}
+            placeholder="https://…"
+            className="mt-1 w-full rounded-lg bg-white px-3 py-2 ring-1 ring-slate-300 dark:bg-slate-800 dark:ring-slate-600"
+          />
+        </label>
+        <label className="block">
+          <span className="text-sm">访问令牌（APP_TOKEN）</span>
+          <input
+            type="password"
+            value={settings.serverToken}
+            onChange={(e) => void saveSettings({ serverToken: e.target.value.trim() })}
+            autoComplete="off"
+            className="mt-1 w-full rounded-lg bg-white px-3 py-2 ring-1 ring-slate-300 dark:bg-slate-800 dark:ring-slate-600"
+          />
+        </label>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="secondary"
+            disabled={!settings.serverUrl || busy}
+            onClick={async () => {
+              setServerMsg('');
+              try {
+                const h = await health();
+                setServerMsg(`连接成功。AI：${h.ai ? '可用' : '未配置'}；同步：${h.sync ? '可用' : '未配置'}。`);
+              } catch (e) {
+                setServerMsg((e as Error).message);
+              }
+            }}
+          >
+            测试连接
+          </Button>
+          <Button
+            disabled={!settings.serverUrl || !settings.serverToken || busy}
+            onClick={async () => {
+              setBusy(true);
+              setServerMsg('同步中…');
+              try {
+                const r = await syncNow();
+                setServerMsg(`同步完成：上传 ${r.pushed} 条，合并 ${r.pulled} 条。`);
+              } catch (e) {
+                setServerMsg((e as Error).message);
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            立即同步
+          </Button>
+        </div>
+        {settings.lastPushAt > 0 && <p className="text-sm text-slate-500">上次同步：{new Date(settings.lastPushAt).toLocaleString('zh-CN')}</p>}
+        {serverMsg && <p className="text-sm">{serverMsg}</p>}
       </Card>
 
       <h2 className="mt-8 mb-2 font-semibold">数据</h2>
