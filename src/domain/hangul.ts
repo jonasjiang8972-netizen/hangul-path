@@ -1,0 +1,60 @@
+import { romanize, standardizePronunciation } from 'es-hangul';
+
+/** Unicode 中音节的排列顺序 */
+export const CHOSEONG = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'] as const;
+export const JUNGSEONG = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'] as const;
+export const JONGSEONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'] as const;
+
+/** 拼合器里给初学者用的收音（单收音） */
+export const COMMON_JONGSEONG = ['', 'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'] as const;
+
+const BASE = 0xac00;
+
+/** 初声 + 中声 (+ 终声) → 音节 */
+export function compose(cho: string, jung: string, jong = ''): string {
+  const c = CHOSEONG.indexOf(cho as (typeof CHOSEONG)[number]);
+  const v = JUNGSEONG.indexOf(jung as (typeof JUNGSEONG)[number]);
+  const t = JONGSEONG.indexOf(jong as (typeof JONGSEONG)[number]);
+  if (c < 0 || v < 0 || t < 0) throw new Error(`无法拼合：${cho} ${jung} ${jong}`);
+  return String.fromCharCode(BASE + (c * 21 + v) * 28 + t);
+}
+
+/** 音节 → [初声, 中声, 终声]；非韩文音节返回 null */
+export function decompose(syllable: string): [string, string, string] | null {
+  const code = syllable.charCodeAt(0) - BASE;
+  if (syllable.length !== 1 || code < 0 || code > 11171) return null;
+  return [CHOSEONG[Math.floor(code / 588)], JUNGSEONG[Math.floor((code % 588) / 28)], JONGSEONG[code % 28]];
+}
+
+/** 标准发音（应用连音、鼻音化等规则）。失败时原样返回。 */
+export function pronounce(text: string): string {
+  try {
+    return standardizePronunciation(text);
+  } catch {
+    return text;
+  }
+}
+
+/** 罗马音（韩国国语罗马字表记法） */
+export function toRoman(text: string): string {
+  try {
+    return romanize(text);
+  } catch {
+    return '';
+  }
+}
+
+/** 拼写题比较：忽略空格、标点，统一 Unicode 形式 */
+export function normalizeAnswer(text: string): string {
+  return text
+    .normalize('NFC')
+    .replace(/[\s.,!?~·…'"“”‘’()（）。，！？-]/g, '')
+    .toLowerCase();
+}
+
+/** 逐字比对，返回每个字是否正确（用于显示拼写差异） */
+export function diffChars(input: string, answer: string): { ch: string; ok: boolean }[] {
+  const a = [...normalizeAnswer(answer)];
+  const b = [...normalizeAnswer(input)];
+  return a.map((ch, i) => ({ ch, ok: b[i] === ch }));
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "L0-01", "stage": "L0", "title": "基本元音", "kind": "hangul",
+    "intro": "韩文是拼音文字：一个音节 = 辅音 + 元音（+ 收音）。先学 10 个基本元音。元音单独书写时，前面加一个不发音的 ㅇ，例如 아、오。",
+    "items": ["h-v-a", "h-v-ya", "h-v-eo", "h-v-yeo", "h-v-o", "h-v-yo", "h-v-u", "h-v-yu", "h-v-eu", "h-v-i"]
+  },
+  {
+    "id": "L0-02", "stage": "L0", "title": "基本辅音（平音）", "kind": "hangul",
+    "intro": "平音不送气。辅音写在元音左边（가）或上边（고）。ㄱ ㄷ ㅂ 在词首接近 k t p，在词中接近 g d b。",
+    "items": ["h-c-g", "h-c-n", "h-c-d", "h-c-r", "h-c-m", "h-c-b", "h-c-s", "h-c-ng", "h-c-j", "h-c-h"]
+  },
+  {
+    "id": "L0-03", "stage": "L0", "title": "送气音与紧音", "kind": "hangul",
+    "intro": "同一发音部位有三种音：平音（가）、送气音（카，气流强）、紧音（까，喉咙绷紧、几乎不送气）。把手放在嘴前感受气流的差别。",
+    "items": ["h-c-k", "h-c-t", "h-c-p", "h-c-ch", "h-c-kk", "h-c-tt", "h-c-pp", "h-c-ss", "h-c-jj"]
+  },
+  {
+    "id": "L0-04", "stage": "L0", "title": "复合元音", "kind": "hangul",
+    "intro": "复合元音由基本元音组合而成，例如 ㅗ + ㅏ = ㅘ。ㅐ 和 ㅔ 在现代口语里几乎同音。",
+    "items": ["h-v-ae", "h-v-yae", "h-v-e", "h-v-ye", "h-v-wa", "h-v-wae", "h-v-oe", "h-v-wo", "h-v-we", "h-v-wi", "h-v-ui"]
+  },
+  {
+    "id": "L0-05", "stage": "L0", "title": "收音（받침）", "kind": "hangul",
+    "intro": "写在音节下方的辅音叫收音。收音的写法很多，但读音只有 7 种代表音：[k] [n] [t] [l] [m] [p] [ng]。收音后面接元音时会连读（연음），见“发音规则”页。",
+    "items": ["h-b-k", "h-b-n", "h-b-t", "h-b-l", "h-b-m", "h-b-p", "h-b-ng"]
+  }
+]

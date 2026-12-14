@@ -1,0 +1,56 @@
+[
+  {
+    "id": "r-yeoneum", "kind": "rule", "stage": "L0", "ko": "연음", "zh": "连音",
+    "explain": "收音后面紧跟以 ㅇ 开头的音节时，收音移到后一个音节的开头来读。",
+    "examples": [
+      { "written": "단어", "spoken": "다너", "zh": "单词" },
+      { "written": "음악", "spoken": "으막", "zh": "音乐" },
+      { "written": "옷이", "spoken": "오시", "zh": "衣服（主格）" }
+    ]
+  },
+  {
+    "id": "r-gyeongeum", "kind": "rule", "stage": "L1", "ko": "경음화", "zh": "紧音化",
+    "explain": "收音读 [k][t][p] 时，后面的 ㄱ ㄷ ㅂ ㅅ ㅈ 读成紧音 ㄲ ㄸ ㅃ ㅆ ㅉ。",
+    "examples": [
+      { "written": "학교", "spoken": "학꾜", "zh": "学校" },
+      { "written": "식당", "spoken": "식땅", "zh": "食堂、餐馆" },
+      { "written": "국밥", "spoken": "국빱", "zh": "汤饭" }
+    ]
+  },
+  {
+    "id": "r-bieumhwa", "kind": "rule", "stage": "L1", "ko": "비음화", "zh": "鼻音化",
+    "explain": "收音 [k][t][p] 遇到 ㄴ 或 ㅁ 时，分别读成 [ng][n][m]。",
+    "examples": [
+      { "written": "국물", "spoken": "궁물", "zh": "汤" },
+      { "written": "합니다", "spoken": "함니다", "zh": "做（格式体）" },
+      { "written": "거짓말", "spoken": "거진말", "zh": "谎话" }
+    ]
+  },
+  {
+    "id": "r-gyeogeumhwa", "kind": "rule", "stage": "L2", "ko": "격음화", "zh": "送气化",
+    "explain": "ㄱ ㄷ ㅂ ㅈ 与 ㅎ 相遇时，合并成送气音 ㅋ ㅌ ㅍ ㅊ。",
+    "examples": [
+      { "written": "축하", "spoken": "추카", "zh": "祝贺" },
+      { "written": "좋다", "spoken": "조타", "zh": "好" },
+      { "written": "입학", "spoken": "이팍", "zh": "入学" }
+    ]
+  },
+  {
+    "id": "r-yueumhwa", "kind": "rule", "stage": "L2", "ko": "유음화", "zh": "流音化",
+    "explain": "ㄴ 与 ㄹ 相邻时，ㄴ 读成 [ㄹ]。",
+    "examples": [
+      { "written": "신라", "spoken": "실라", "zh": "新罗" },
+      { "written": "연락", "spoken": "열락", "zh": "联系" },
+      { "written": "설날", "spoken": "설랄", "zh": "春节" }
+    ]
+  },
+  {
+    "id": "r-gugaeeumhwa", "kind": "rule", "stage": "L2", "ko": "구개음화", "zh": "腭化",
+    "explain": "收音 ㄷ、ㅌ 后接 이 时，读成 [지]、[치]。",
+    "examples": [
+      { "written": "같이", "spoken": "가치", "zh": "一起" },
+      { "written": "굳이", "spoken": "구지", "zh": "非要、硬要" },
+      { "written": "해돋이", "spoken": "해도지", "zh": "日出" }
+    ]
+  }
+]

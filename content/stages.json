@@ -1,0 +1,10 @@
+[
+  { "id": "L0", "name": "韩文入门", "topik": "入门", "period": "第 1–2 周", "goal": "看到韩文能读出来，听到音节能写出来", "gate": "字母听写 ≥ 90%" },
+  { "id": "L1", "name": "生存韩语", "topik": "TOPIK I 1 级前", "period": "第 3–8 周", "goal": "用尊敬体完成问候、自我介绍、购物、问时间", "gate": "单元测平均 ≥ 80%" },
+  { "id": "L2", "name": "日常基础", "topik": "TOPIK I 1 级", "period": "第 9–16 周", "goal": "谈日常、过去和计划，听懂慢速对话", "gate": "TOPIK I 模考 ≥ 80 分" },
+  { "id": "L3", "name": "初级进阶", "topik": "TOPIK I 2 级", "period": "第 17–26 周", "goal": "讲经历、说理由、提建议，读懂短通知", "gate": "TOPIK I 模考 ≥ 140 分" },
+  { "id": "L4", "name": "中级", "topik": "TOPIK II 3 级", "period": "第 7–12 个月", "goal": "读懂短新闻和说明文，写 200–300 字说明文", "gate": "TOPIK II 模考 ≥ 120 分" },
+  { "id": "L5", "name": "中高级", "topik": "TOPIK II 4 级", "period": "第 13–20 个月", "goal": "读懂一般新闻和评论，听懂讲座大意，能论证观点", "gate": "TOPIK II 模考 ≥ 150 分" },
+  { "id": "L6", "name": "高级", "topik": "TOPIK II 5 级", "period": "第 21–30 个月", "goal": "读懂社论和专业说明文，听懂讲座与辩论", "gate": "TOPIK II 模考 ≥ 190 分" },
+  { "id": "L7", "name": "精通", "topik": "TOPIK II 6 级", "period": "第 31–40 个月", "goal": "读写学术文章、文学片段和专业话题", "gate": "TOPIK II 模考连续 3 次 ≥ 230 分" }
+]
