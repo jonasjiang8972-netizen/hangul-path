@@ -45,7 +45,7 @@
 
   { "id": "h-b-k", "kind": "hangul", "stage": "L0", "ko": "ㄱ ㅋ ㄲ", "roman": "k", "sample": "악", "group": "batchim", "tip": "收音读 [k]，舌根堵住不放开，如 악" },
   { "id": "h-b-n", "kind": "hangul", "stage": "L0", "ko": "ㄴ", "roman": "n", "sample": "안", "group": "batchim", "tip": "收音读 [n]，如 안" },
-  { "id": "h-b-t", "kind": "hangul", "stage": "L0", "ko": "ㄷ ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ", "roman": "t", "sample": "앋", "group": "batchim", "tip": "收音都读 [t]，舌尖抵住上齿龈不放开，如 옷 [옫]" },
+  { "id": "h-b-t", "kind": "hangul", "stage": "L0", "ko": "ㄷ ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ", "roman": "t", "sample": "옷", "group": "batchim", "tip": "收音都读 [t]，舌尖抵住上齿龈不放开，如 옷 [옫]" },
   { "id": "h-b-l", "kind": "hangul", "stage": "L0", "ko": "ㄹ", "roman": "l", "sample": "알", "group": "batchim", "tip": "收音读 [l]，舌尖轻贴上齿龈，如 알" },
   { "id": "h-b-m", "kind": "hangul", "stage": "L0", "ko": "ㅁ", "roman": "m", "sample": "암", "group": "batchim", "tip": "收音读 [m]，双唇闭合，如 암" },
   { "id": "h-b-p", "kind": "hangul", "stage": "L0", "ko": "ㅂ ㅍ", "roman": "p", "sample": "압", "group": "batchim", "tip": "收音读 [p]，双唇闭合不放开，如 앞 [압]" },

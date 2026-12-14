@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { compose, decompose, diffChars, normalizeAnswer, pronounce } from '../src/domain/hangul';
+import { compose, decompose, diffChars, normalizeAnswer, pickBestRecognition, pronounce, pronunciationSimilarity } from '../src/domain/hangul';
+import { rankKoreanVoice, speechTimeoutMs } from '../src/shared/audio';
 import { buildQueue, grade, mastery, newCard, Rating, formatInterval } from '../src/domain/srs';
 import { streak, localDate } from '../src/domain/date';
 import { isCorrect, practiceSet, questionsFor, quizSet, seeded } from '../src/domain/quiz';
@@ -25,6 +26,21 @@ describe('hangul', () => {
   it('拼写比较忽略空格与标点', () => {
     expect(normalizeAnswer(' 안녕히 가세요. ')).toBe('안녕히가세요');
     expect(diffChars('안넝', '안녕').map((c) => c.ok)).toEqual([true, false]);
+  });
+
+  it('跟读评分容错标准音变', () => {
+    expect(pronunciationSimilarity('가치', '같이')).toBe(1);
+    expect(pronunciationSimilarity('궁물', '국물')).toBe(1);
+    const best = pickBestRecognition(['거짓말', '거진말'], '거짓말');
+    expect(best.score).toBe(100);
+    expect(best.diff.every((d) => d.ok)).toBe(true);
+  });
+
+  it('语音排序与语速超时缩放', () => {
+    const basic = { name: 'Basic', lang: 'ko-KR', localService: true };
+    const natural = { name: 'Microsoft SunHi Online (Natural)', lang: 'ko-KR', localService: false };
+    expect(rankKoreanVoice(natural)).toBeGreaterThan(rankKoreanVoice(basic));
+    expect(speechTimeoutMs('안녕하세요', 0.6)).toBeGreaterThan(speechTimeoutMs('안녕하세요', 1.0));
   });
 });
 

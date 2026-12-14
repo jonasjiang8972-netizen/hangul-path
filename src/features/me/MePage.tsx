@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, saveSettings } from '../../data/db';
 import { downloadJson, exportAll, importAll, resetAll } from '../../data/backup';
 import { localDate, streak } from '../../domain/date';
 import { MASTERY_LABEL, Rating, type Mastery } from '../../domain/srs';
 import { useMasteryMap, useSettings } from '../../app/hooks';
+import { canSpeak, listKoreanVoices, speak } from '../../shared/audio';
 import { Button, Card, MASTERY_STYLE, Page, cx } from '../../shared/ui';
 import { health } from '../../data/server';
 import { syncNow } from '../../data/sync';
@@ -39,6 +40,15 @@ export default function MePage() {
   const [msg, setMsg] = useState('');
   const [serverMsg, setServerMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>(() => listKoreanVoices());
+
+  useEffect(() => {
+    if (!canSpeak()) return;
+    const refresh = () => setVoices(listKoreanVoices());
+    refresh();
+    speechSynthesis.addEventListener?.('voiceschanged', refresh);
+    return () => speechSynthesis.removeEventListener?.('voiceschanged', refresh);
+  }, []);
 
   const counts = new Map(days.map((d) => [d.date, d.reviews + d.newItems]));
   const active = days.filter((d) => d.reviews > 0 || d.lessons > 0).map((d) => d.date);
@@ -131,6 +141,32 @@ export default function MePage() {
             className="w-full"
           />
         </label>
+        {canSpeak() && (
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span>韩语发音音色（浏览器合成）</span>
+              <button
+                type="button"
+                className="text-sm text-blue-600 hover:underline"
+                onClick={() => void speak('안녕하세요. 한국어 발음 연습입니다.', settings.speechRate)}
+              >
+                试听
+              </button>
+            </div>
+            <select
+              value={settings.speechVoice}
+              onChange={(e) => void saveSettings({ speechVoice: e.target.value })}
+              className="w-full rounded-lg bg-white px-3 py-2 text-sm ring-1 ring-slate-300 dark:bg-slate-800 dark:ring-slate-600"
+            >
+              <option value="">自动选择最佳音色{voices[0] ? `（当前：${voices[0].name}）` : ''}</option>
+              {voices.map((v) => (
+                <option key={v.voiceURI} value={v.voiceURI}>
+                  {v.name} ({v.lang})
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
         <label className="flex items-center justify-between gap-3">
           <span>字母课显示罗马音</span>
           <input type="checkbox" className="h-5 w-5" checked={settings.showRoman} onChange={(e) => void saveSettings({ showRoman: e.target.checked })} />

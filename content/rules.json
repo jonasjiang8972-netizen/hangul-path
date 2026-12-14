@@ -52,5 +52,31 @@
       { "written": "굳이", "spoken": "구지", "zh": "非要、硬要" },
       { "written": "해돋이", "spoken": "해도지", "zh": "日出" }
     ]
+  },
+  {
+    "id": "r-h-drop", "kind": "rule", "stage": "L1", "ko": "ㅎ 탈락", "zh": "ㅎ 脱落",
+    "explain": "收音 ㅎ（及 ㄶ、ㅀ 中的 ㅎ）后接元音开头的词尾或助词时，ㅎ 不发音，前面的音直接连音。",
+    "examples": [
+      { "written": "좋아요", "spoken": "조아요", "zh": "好" },
+      { "written": "많이", "spoken": "마니", "zh": "很多" },
+      { "written": "싫어", "spoken": "시러", "zh": "讨厌" }
+    ]
+  },
+  {
+    "id": "r-double-batchim", "kind": "rule", "stage": "L2", "ko": "겹받침 발음", "zh": "双收音简化",
+    "explain": "双收音在辅音前或词尾只发其中一个音；后接元音时，前一个留下、后一个连到下一音节。",
+    "examples": [
+      { "written": "읽다", "spoken": "익따", "zh": "读（原型）" },
+      { "written": "읽어요", "spoken": "일거요", "zh": "读（敬语）" },
+      { "written": "없다", "spoken": "업따", "zh": "没有" }
+    ]
+  },
+  {
+    "id": "r-n-insert", "kind": "rule", "stage": "L3", "ko": "ㄴ 첨가", "zh": "ㄴ 添加",
+    "explain": "复合词或派生词中，前字有收音且后字以 이、야、여、요、유 开头时，常在中间插入 [ㄴ]（遇到 ㄹ 时同化为 [ㄹ]）。",
+    "examples": [
+      { "written": "한여름", "spoken": "한녀름", "zh": "盛夏" },
+      { "written": "서울역", "spoken": "서울력", "zh": "首尔站" }
+    ]
   }
 ]

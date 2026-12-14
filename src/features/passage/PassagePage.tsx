@@ -4,6 +4,7 @@ import { getPassage, items } from '../../content';
 import type { WordItem } from '../../content/schema';
 import { db } from '../../data/db';
 import { Dictionary, tokenize, type LookupHit } from '../../domain/lookup';
+import { pronounce } from '../../domain/hangul';
 import { shuffle } from '../../domain/quiz';
 import { MASTERY_LABEL } from '../../domain/srs';
 import { useMasteryMap } from '../../app/hooks';
@@ -34,6 +35,7 @@ export default function PassagePage() {
   const p = getPassage(id);
   const mastery = useMasteryMap();
   const [showZh, setShowZh] = useState(false);
+  const [showPronounce, setShowPronounce] = useState(false);
   const [showScript, setShowScript] = useState(false);
   const [active, setActive] = useState(-1);
   const [picked, setPicked] = useState<{ word: string; hit: LookupHit | null } | null>(null);
@@ -71,23 +73,34 @@ export default function PassagePage() {
             </button>
           )}
           {reveal && (
-            <button type="button" className="text-blue-600" onClick={() => setShowZh((v) => !v)}>
-              {showZh ? '隐藏翻译' : '显示翻译'}
-            </button>
+            <>
+              <button type="button" className="text-blue-600" onClick={() => setShowPronounce((v) => !v)}>
+                {showPronounce ? '隐藏连音' : '显示连音'}
+              </button>
+              <button type="button" className="text-blue-600" onClick={() => setShowZh((v) => !v)}>
+                {showZh ? '隐藏翻译' : '显示翻译'}
+              </button>
+            </>
           )}
         </div>
         {reveal ? (
           <div className="space-y-3">
-            {lines.map((l, i) => (
-              <div key={i} className={cx('rounded-lg p-1', active === i && 'bg-blue-50 dark:bg-blue-950')}>
-                <Ko className="text-lg leading-relaxed">
-                  {l.speaker && <span className="mr-2 text-sm text-slate-500">{l.speaker}:</span>}
-                  <Clickable text={l.ko} onPick={(word, hit) => setPicked({ word, hit })} />
-                </Ko>
-                {showZh && <div className="text-slate-600 dark:text-slate-400">{l.zh}</div>}
-                {p.type === 'listening' && <Recorder text={l.ko} compact />}
-              </div>
-            ))}
+            {lines.map((l, i) => {
+              const spoken = showPronounce ? pronounce(l.ko) : l.ko;
+              return (
+                <div key={i} className={cx('rounded-lg p-1', active === i && 'bg-blue-50 dark:bg-blue-950')}>
+                  <Ko className="text-lg leading-relaxed">
+                    {l.speaker && <span className="mr-2 text-sm text-slate-500">{l.speaker}:</span>}
+                    <Clickable text={l.ko} onPick={(word, hit) => setPicked({ word, hit })} />
+                  </Ko>
+                  {showPronounce && spoken !== l.ko && (
+                    <Ko className="block text-sm text-blue-700 dark:text-blue-300">[{spoken}]</Ko>
+                  )}
+                  {showZh && <div className="text-slate-600 dark:text-slate-400">{l.zh}</div>}
+                  {p.type === 'listening' && <Recorder text={l.ko} compact />}
+                </div>
+              );
+            })}
           </div>
         ) : (
           <p className="text-slate-500">先听录音作答，答完或点“显示原文”后可以看原文、跟读。</p>

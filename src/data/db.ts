@@ -108,6 +108,7 @@ export interface Settings {
   dailyReviewLimit: number;
   backlogPauseNew: number;
   speechRate: number;
+  speechVoice: string;
   showRoman: boolean;
   unlockAll: boolean;
   /** 可选后端（Cloudflare Worker）地址与访问令牌 */
@@ -126,6 +127,7 @@ export const DEFAULT_SETTINGS: Settings = {
   dailyReviewLimit: 150,
   backlogPauseNew: 100,
   speechRate: 0.9,
+  speechVoice: '',
   showRoman: true,
   unlockAll: false,
   serverUrl: '',

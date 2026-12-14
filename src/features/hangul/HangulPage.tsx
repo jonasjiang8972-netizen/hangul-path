@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { items } from '../../content';
 import type { HangulItem } from '../../content/schema';
 import { CHOSEONG, COMMON_JONGSEONG, JUNGSEONG, compose, pronounce, toRoman } from '../../domain/hangul';
-import { speak } from '../../shared/audio';
+import { speak, speakLines } from '../../shared/audio';
 import { Card, Ko, Page, PlayButton, cx } from '../../shared/ui';
 
 const letters = items.filter((i): i is HangulItem => i.kind === 'hangul');
@@ -15,6 +15,17 @@ const PLACE_STYLE: Record<string, string> = {
   齿音: 'ring-sky-300 bg-sky-50 dark:bg-sky-950/40 dark:ring-sky-800',
   喉音: 'ring-violet-300 bg-violet-50 dark:bg-violet-950/40 dark:ring-violet-800',
 };
+
+const CONFUSING_PAIRS: { label: string; items: string[] }[] = [
+  { label: '松 / 送气 / 紧音', items: ['가', '카', '까'] },
+  { label: 'ㄷ / ㅌ / ㄸ', items: ['다', '타', '따'] },
+  { label: 'ㅂ / ㅍ / ㅃ', items: ['바', '파', '빠'] },
+  { label: 'ㅈ / ㅊ / ㅉ', items: ['자', '차', '짜'] },
+  { label: 'ㅅ / ㅆ', items: ['사', '싸'] },
+  { label: '어 / 오', items: ['어', '오'] },
+  { label: '으 / 우', items: ['으', '우'] },
+  { label: '애 / 에', items: ['애', '에'] },
+];
 
 const SECTIONS: { title: string; groups: HangulItem['group'][]; note: string }[] = [
   { title: '基本元音（10）', groups: ['vowel-basic'], note: '点击字母听发音' },
@@ -88,6 +99,37 @@ export default function HangulPage() {
           <Picker label="初声（辅音）" options={CHOSEONG} value={cho} onChange={setCho} />
           <Picker label="中声（元音）" options={JUNGSEONG} value={jung} onChange={setJung} />
           <Picker label="终声（收音）" options={COMMON_JONGSEONG} value={jong} onChange={setJong} />
+        </div>
+      </Card>
+
+      <Card className="mb-6">
+        <h2 className="mb-1 font-semibold">易混音对比连播</h2>
+        <p className="mb-3 text-sm text-slate-500">点击组别依次连播对比，或点击单个音节细听差异</p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {CONFUSING_PAIRS.map((pair) => (
+            <div key={pair.label} className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 dark:bg-slate-800/60">
+              <button
+                type="button"
+                onClick={() => void speakLines(pair.items.map((ko) => ({ speaker: 'a', ko })), undefined, 0.85)}
+                className="text-left text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
+              >
+                ▶ {pair.label}
+              </button>
+              <div className="flex gap-1.5">
+                {pair.items.map((ko) => (
+                  <button
+                    key={ko}
+                    type="button"
+                    onClick={() => void speak(ko)}
+                    className="rounded-md bg-white px-2.5 py-1 font-ko text-lg ring-1 ring-slate-200 hover:bg-blue-50 dark:bg-slate-900 dark:ring-slate-700"
+                    lang="ko"
+                  >
+                    {ko}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </Card>
 

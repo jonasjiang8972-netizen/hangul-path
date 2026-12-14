@@ -81,3 +81,37 @@ export function similarity(said: string, target: string): number {
   if (!b.length) return 0;
   return Math.max(0, 1 - levenshtein(a, b) / Math.max(a.length, b.length));
 }
+
+/** 音变容错的跟读相似度 0–1：同时比对拼写与标准连音/音变读音 */
+export function pronunciationSimilarity(said: string, target: string): number {
+  const saidForms = new Set([said, pronounce(said)]);
+  const targetForms = new Set([target, pronounce(target)]);
+  let best = 0;
+  for (const s of saidForms) {
+    for (const t of targetForms) {
+      best = Math.max(best, similarity(s, t));
+    }
+  }
+  return best;
+}
+
+/** 从多个识别候选中选出最贴近目标发音的结果，并返回逐字比对 */
+export function pickBestRecognition(
+  alternatives: string[],
+  target: string,
+): { heard: string; score: number; diff: { ch: string; ok: boolean }[] } {
+  let bestHeard = alternatives[0] ?? '';
+  let bestScore = -1;
+  for (const alt of alternatives) {
+    const sc = pronunciationSimilarity(alt, target);
+    if (sc > bestScore) {
+      bestScore = sc;
+      bestHeard = alt;
+    }
+  }
+  const spokenTarget = pronounce(target);
+  const spokenHeard = pronounce(bestHeard);
+  const useSpoken = similarity(spokenHeard, spokenTarget) >= similarity(bestHeard, target);
+  const diff = diffChars(useSpoken ? spokenHeard : bestHeard, useSpoken ? spokenTarget : target);
+  return { heard: bestHeard, score: Math.round(Math.max(0, bestScore) * 100), diff };
+}

@@ -1,5 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import { speak } from './audio';
+import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { speak, stopSpeaking, subscribeSpeaking } from './audio';
 import type { Mastery } from '../domain/srs';
 
 export function cx(...parts: (string | false | null | undefined)[]) {
@@ -51,22 +51,38 @@ export function Ko({ children, className }: { children: ReactNode; className?: s
   );
 }
 
-export function PlayButton({ text, label = '播放发音', className, size = 'md' }: { text: string; label?: string; className?: string; size?: 'sm' | 'md' | 'lg' }) {
+export function PlayButton({ text, label = '播放发音', className, size = 'md', speed }: { text: string; label?: string; className?: string; size?: 'sm' | 'md' | 'lg'; speed?: number }) {
+  const [active, setActive] = useState(false);
+  useEffect(() => subscribeSpeaking((cur) => setActive(cur === text)), [text]);
   const dims = { sm: 'h-8 w-8', md: 'h-11 w-11', lg: 'h-14 w-14' }[size];
   return (
     <button
       type="button"
-      aria-label={label}
-      title={label}
+      aria-label={active ? '停止播放' : label}
+      title={active ? '停止播放' : label}
       onClick={(e) => {
         e.stopPropagation();
-        void speak(text);
+        if (active) stopSpeaking();
+        else void speak(text, speed);
       }}
-      className={cx('inline-flex shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300', dims, className)}
+      className={cx(
+        'inline-flex shrink-0 items-center justify-center rounded-full transition-colors',
+        active
+          ? 'bg-blue-600 text-white ring-2 ring-blue-300 dark:ring-blue-700'
+          : 'bg-blue-50 text-blue-700 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300',
+        dims,
+        className,
+      )}
     >
-      <svg viewBox="0 0 24 24" className="h-1/2 w-1/2" fill="currentColor" aria-hidden="true">
-        <path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" />
-      </svg>
+      {active ? (
+        <svg viewBox="0 0 24 24" className="h-2/5 w-2/5" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="6" width="12" height="12" rx="2" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" className="h-1/2 w-1/2" fill="currentColor" aria-hidden="true">
+          <path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" />
+        </svg>
+      )}
     </button>
   );
 }

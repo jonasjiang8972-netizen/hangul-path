@@ -29,6 +29,7 @@ function stepsOf(lesson: Lesson): Step[] {
 
 function Dialogue({ lesson }: { lesson: Lesson }) {
   const [showZh, setShowZh] = useState(true);
+  const [showPronounce, setShowPronounce] = useState(false);
   const [active, setActive] = useState(-1);
   const [shadow, setShadow] = useState<number | null>(null);
   const lines = lesson.kind === 'text' ? (lesson.text ?? []).map((t) => ({ speaker: '', ...t })) : (lesson.dialogue ?? []);
@@ -41,31 +42,40 @@ function Dialogue({ lesson }: { lesson: Lesson }) {
           <button type="button" className="text-blue-600" onClick={() => (active >= 0 ? stopSpeaking() : void speakLines(lines, setActive))}>
             {active >= 0 ? '停止' : '播放全文'}
           </button>
+          <button type="button" className="text-blue-600" onClick={() => setShowPronounce((v) => !v)}>
+            {showPronounce ? '隐藏连音' : '显示连音'}
+          </button>
           <button type="button" className="text-blue-600" onClick={() => setShowZh((v) => !v)}>
             {showZh ? '隐藏中文' : '显示中文'}
           </button>
         </div>
       </div>
       <ul className="space-y-3">
-        {lines.map((line, i) => (
-          <li key={i} className={cx('flex items-start gap-3 rounded-lg p-1', active === i && 'bg-blue-50 dark:bg-blue-950')}>
-            <PlayButton text={line.ko} size="sm" className="mt-1" />
-            <div className="min-w-0 flex-1">
-              <div>
-                {line.speaker && <Ko className="mr-2 text-sm text-slate-500">{line.speaker}</Ko>}
-                <Ko className="text-xl">{line.ko}</Ko>
+        {lines.map((line, i) => {
+          const spoken = showPronounce ? pronounce(line.ko) : line.ko;
+          return (
+            <li key={i} className={cx('flex items-start gap-3 rounded-lg p-1', active === i && 'bg-blue-50 dark:bg-blue-950')}>
+              <PlayButton text={line.ko} size="sm" className="mt-1" />
+              <div className="min-w-0 flex-1">
+                <div>
+                  {line.speaker && <Ko className="mr-2 text-sm text-slate-500">{line.speaker}</Ko>}
+                  <Ko className="text-xl">{line.ko}</Ko>
+                </div>
+                {showPronounce && spoken !== line.ko && (
+                  <Ko className="block text-sm text-blue-700 dark:text-blue-300">[{spoken}]</Ko>
+                )}
+                {showZh && <div className="text-slate-600 dark:text-slate-400">{line.zh}</div>}
+                {shadow === i ? (
+                  <Recorder text={line.ko} compact />
+                ) : (
+                  <button type="button" className="mt-0.5 text-xs text-slate-500 hover:text-blue-600" onClick={() => setShadow(i)}>
+                    跟读这一句
+                  </button>
+                )}
               </div>
-              {showZh && <div className="text-slate-600 dark:text-slate-400">{line.zh}</div>}
-              {shadow === i ? (
-                <Recorder text={line.ko} compact />
-              ) : (
-                <button type="button" className="mt-0.5 text-xs text-slate-500 hover:text-blue-600" onClick={() => setShadow(i)}>
-                  跟读这一句
-                </button>
-              )}
-            </div>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
     </Card>
   );

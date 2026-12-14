@@ -4,10 +4,28 @@
  */
 let manifest: Record<string, string> | null | undefined;
 let rate = 0.9;
+let preferredVoiceURI = '';
 let current: HTMLAudioElement | null = null;
+let speakingText: string | null = null;
+const listeners = new Set<(text: string | null) => void>();
+
+function notifySpeaking(text: string | null) {
+  speakingText = text;
+  for (const fn of listeners) fn(text);
+}
+
+export function subscribeSpeaking(fn: (text: string | null) => void): () => void {
+  listeners.add(fn);
+  fn(speakingText);
+  return () => listeners.delete(fn);
+}
 
 export function setSpeechRate(r: number) {
   rate = r;
+}
+
+export function setSpeechVoice(voiceURI: string) {
+  preferredVoiceURI = voiceURI;
 }
 
 async function loadManifest(): Promise<Record<string, string> | null> {
@@ -21,9 +39,23 @@ async function loadManifest(): Promise<Record<string, string> | null> {
   return manifest;
 }
 
-function koreanVoices(): SpeechSynthesisVoice[] {
+/** 评估浏览器韩语语音音色质量（越高越自然） */
+export function rankKoreanVoice(v: Pick<SpeechSynthesisVoice, 'name' | 'lang' | 'localService'>): number {
+  let score = v.lang.replace('_', '-').toLowerCase() === 'ko-kr' ? 10 : 0;
+  if (/natural|neural|online/i.test(v.name)) score += 40;
+  if (/enhanced|premium/i.test(v.name)) score += 35;
+  if (/google/i.test(v.name)) score += 30;
+  if (/yuna|sora|jimin|minjun|sunhi|injoon/i.test(v.name)) score += 15;
+  if (!v.localService) score += 5;
+  return score;
+}
+
+export function listKoreanVoices(): SpeechSynthesisVoice[] {
   if (typeof speechSynthesis === 'undefined') return [];
-  return speechSynthesis.getVoices().filter((v) => v.lang.replace('_', '-').startsWith('ko'));
+  return speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith('ko'))
+    .sort((a, b) => rankKoreanVoice(b) - rankKoreanVoice(a));
 }
 
 export function canSpeak(): boolean {
@@ -36,13 +68,21 @@ let seq = 0;
 export function stopSpeaking() {
   seq++;
   current?.pause();
+  current = null;
   if (canSpeak()) speechSynthesis.cancel();
+  notifySpeaking(null);
+}
+
+export function speechTimeoutMs(text: string, speed: number): number {
+  return Math.round((2500 + text.length * 350) / Math.max(0.5, speed));
 }
 
 async function speakOne(text: string, speed: number, voice: number, my: number): Promise<void> {
   current?.pause();
-  const file = (await loadManifest())?.[text];
+  const map = await loadManifest();
   if (my !== seq) return;
+  const file = voice % 2 === 1 ? (map?.[`m|${text}`] ?? map?.[text]) : map?.[text];
+  notifySpeaking(text);
   if (file) {
     const audio = new Audio(`/audio/${file}`);
     current = audio;
@@ -54,6 +94,7 @@ async function speakOne(text: string, speed: number, voice: number, my: number):
         audio.onerror = () => reject(new Error('audio'));
         audio.play().catch(reject);
       });
+      if (my === seq && current === audio) current = null;
       return;
     } catch {
       // 退回语音合成
@@ -65,13 +106,29 @@ async function speakOne(text: string, speed: number, voice: number, my: number):
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ko-KR';
     u.rate = speed;
-    const vs = koreanVoices();
-    if (vs.length) u.voice = vs[voice % vs.length];
-    if (voice % 2 === 1 && vs.length < 2) u.pitch = 0.75; // 只有一个音色时用音高区分说话人
-    u.onend = () => resolve();
-    u.onerror = () => resolve();
+    const vs = listKoreanVoices();
+    if (vs.length) {
+      const picked = preferredVoiceURI ? vs.find((v) => v.voiceURI === preferredVoiceURI) : undefined;
+      if (picked && voice % 2 === 0) u.voice = picked;
+      else if (picked && vs.length > 1) {
+        const alt = vs.filter((v) => v.voiceURI !== picked.voiceURI);
+        u.voice = alt[(voice - 1) % alt.length] ?? picked;
+      } else {
+        u.voice = vs[voice % vs.length];
+      }
+    }
+    if (voice % 2 === 1 && vs.length < 2) u.pitch = 0.78; // 只有一个音色时用音高区分说话人
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(finish, speechTimeoutMs(text, speed));
+    u.onend = finish;
+    u.onerror = finish;
     speechSynthesis.speak(u);
-    setTimeout(resolve, 2000 + text.length * 300); // 个别浏览器不触发 onend
   });
 }
 
@@ -80,6 +137,7 @@ export async function speak(text: string, speed = rate, voice = 0): Promise<void
   if (!text) return;
   const my = ++seq;
   await speakOne(text, speed, voice, my);
+  if (my === seq) notifySpeaking(null);
 }
 
 /** 依次播放对话，不同说话人用不同音色；onLine 回调当前句序号，结束时为 -1 */
@@ -90,9 +148,11 @@ export async function speakLines(lines: { speaker: string; ko: string }[], onLin
     if (my !== seq) break;
     onLine?.(i);
     await speakOne(line.ko, speed, speakers.indexOf(line.speaker), my);
+    if (my !== seq) break;
     await new Promise((r) => setTimeout(r, 350));
   }
   onLine?.(-1);
+  if (my === seq) notifySpeaking(null);
 }
 
 if (typeof speechSynthesis !== 'undefined') {

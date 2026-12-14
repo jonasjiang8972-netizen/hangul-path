@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, DEFAULT_SETTINGS, type CardRecord, type LessonProgressRecord, type Settings } from '../data/db';
 import { lessons, stages } from '../content';
 import { lessonStates } from '../domain/progress';
-import { setSpeechRate } from '../shared/audio';
+import { setSpeechRate, setSpeechVoice } from '../shared/audio';
 import { mastery, type Mastery } from '../domain/srs';
 import { passedStages } from '../domain/exam';
 import type { StageId } from '../content/schema';
@@ -13,7 +13,8 @@ export function useSettings(): Settings {
   const settings = { ...DEFAULT_SETTINGS, ...s };
   useEffect(() => {
     setSpeechRate(settings.speechRate);
-  }, [settings.speechRate]);
+    setSpeechVoice(settings.speechVoice);
+  }, [settings.speechRate, settings.speechVoice]);
   return settings;
 }
 

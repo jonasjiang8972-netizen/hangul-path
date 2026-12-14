@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { getSettings } from '../data/db';
+import { useSettings } from './hooks';
 import { NavLink, Route, Routes } from 'react-router-dom';
 import { cx } from '../shared/ui';
 import TodayPage from '../features/today/TodayPage';
@@ -56,6 +57,7 @@ function useAutoSync() {
 }
 
 export default function App() {
+  useSettings();
   useAutoSync();
   return (
     <div className="min-h-dvh md:flex">
