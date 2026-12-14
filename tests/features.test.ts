@@ -8,7 +8,7 @@ import { Dictionary, tokenize } from '../src/domain/lookup';
 import { countChars, colloquialEndings } from '../src/domain/writing';
 import { similarity } from '../src/domain/hangul';
 import { hanjaIndex } from '../src/domain/hanja';
-import { MemoryStore, extractJson, normalizeGrade, shouldReplace, gradePrompt, validRecord } from '../worker/src/logic';
+import { MemoryStore, extractJson, normalizeGrade, shouldReplace, gradePrompt, validRecord } from '../backend/logic';
 import { HangulDB, saveSettings, type ExamResultRecord } from '../src/data/db';
 import { completeLesson, reviewCard } from '../src/data/repo';
 import { syncNow } from '../src/data/sync';

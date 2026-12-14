@@ -66,7 +66,7 @@ export default function ChatPage() {
     return (
       <Page title="AI 陪练">
         <Card>
-          AI 陪练需要先部署后端并在 <Link to="/me" className="text-blue-600">我的 → 后端服务</Link> 中填写地址和令牌。部署方法见项目 README。
+          AI 陪练需要先启动本地服务（npm run server，并配置 ANTHROPIC_API_KEY），再在 <Link to="/me" className="text-blue-600">我的 → 后端服务</Link> 中填写地址和令牌。部署方法见项目 README。
         </Card>
       </Page>
     );

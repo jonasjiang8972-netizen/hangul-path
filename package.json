@@ -9,7 +9,9 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p worker/tsconfig.json",
     "test": "vitest run",
     "validate": "tsx scripts/validate-content.ts",
-    "gen-audio": "tsx scripts/gen-audio.ts"
+    "gen-audio": "tsx scripts/gen-audio.ts",
+    "server": "node --disable-warning=ExperimentalWarning --import tsx server/index.ts",
+    "start": "npm run build && npm run server"
   },
   "keywords": [],
   "author": "",

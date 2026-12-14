@@ -44,7 +44,7 @@ function useAutoSync() {
   useEffect(() => {
     const run = async () => {
       const s = await getSettings();
-      if (!s.serverUrl || !s.serverToken) return;
+      if (!s.serverToken) return;
       const { syncNow } = await import('../data/sync');
       await syncNow().catch(() => undefined);
     };

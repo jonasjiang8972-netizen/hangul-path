@@ -1,3 +1,5 @@
+# 可选：只有想部署到 Cloudflare 时才需要。本地使用请运行 npm run server。
+# 建表：npx wrangler d1 execute hangul-path --remote --file=../backend/schema.sql
 name = "hangul-path-api"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"

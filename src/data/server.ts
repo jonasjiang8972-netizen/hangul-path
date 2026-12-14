@@ -19,17 +19,22 @@ export interface ChatMessage {
 
 export class ServerError extends Error {}
 
+/** 只要填了令牌即视为已配置；地址留空表示与网站同源（本地一体化服务） */
 export async function serverConfigured(database: HangulDB = db): Promise<boolean> {
   const s = await getSettings(database);
-  return !!(s.serverUrl && s.serverToken);
+  return !!s.serverToken;
+}
+
+function apiBase(serverUrl: string): string {
+  return serverUrl.replace(/\/$/, '');
 }
 
 async function call<T>(path: string, init: RequestInit = {}, database: HangulDB = db): Promise<T> {
   const s = await getSettings(database);
-  if (!s.serverUrl || !s.serverToken) throw new ServerError('还没有配置后端地址和令牌（我的 → 后端服务）。');
+  if (!s.serverToken) throw new ServerError('还没有配置访问令牌（我的 → 后端服务）。');
   let res: Response;
   try {
-    res = await fetch(`${s.serverUrl.replace(/\/$/, '')}${path}`, {
+    res = await fetch(`${apiBase(s.serverUrl)}${path}`, {
       ...init,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.serverToken}`, ...init.headers },
     });
@@ -41,8 +46,18 @@ async function call<T>(path: string, init: RequestInit = {}, database: HangulDB 
   return (await res.json()) as T;
 }
 
-export function health(database: HangulDB = db) {
-  return call<{ ok: boolean; ai: boolean; sync: boolean }>('/api/health', {}, database);
+export async function health(database: HangulDB = db) {
+  const s = await getSettings(database);
+  let res: Response;
+  try {
+    res = await fetch(`${apiBase(s.serverUrl)}/api/health`);
+  } catch {
+    throw new ServerError('无法连接后端，请检查地址，或确认本地服务（npm run server）已启动。');
+  }
+  if (!res.ok) throw new ServerError(`没有找到后端（${res.status}）。如果网站不是由本地服务提供的，请填写后端地址。`);
+  const h = (await res.json()) as { ok: boolean; ai: boolean; sync: boolean };
+  if (s.serverToken) await call('/api/auth', {}, database); // 顺便验证令牌
+  return h;
 }
 
 export function gradeWriting(task: WritingTask, text: string, database: HangulDB = db) {

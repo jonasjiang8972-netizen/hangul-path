@@ -221,7 +221,7 @@ export default function ExamPage() {
           <p className="mb-2 text-sm text-slate-600 dark:text-slate-300">听力每题最多播放 2 次。各部分按 100 分换算，满分 {examMax(exam.level)}。</p>
           {exam.level === 'TOPIK II' && (
             <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">
-              写作{hasServer ? '交卷后由 AI 按评分要点估分。' : '交卷后对照范文和评分要点自评打分（在“我的 → 后端服务”配置后可用 AI 估分）。'}
+              写作{hasServer ? '交卷后由 AI 按评分要点估分。' : '交卷后对照范文和评分要点自评打分（启动本地服务并在“我的 → 后端服务”填入令牌后可用 AI 估分）。'}
             </p>
           )}
           <Button

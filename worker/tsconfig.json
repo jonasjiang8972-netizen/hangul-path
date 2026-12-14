@@ -1,7 +1,10 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "WebWorker"],
+    "lib": [
+      "ES2022",
+      "WebWorker"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
@@ -10,5 +13,9 @@
     "isolatedModules": true,
     "types": []
   },
-  "include": ["src"]
+  "include": [
+    "src",
+    "../backend/core.ts",
+    "../backend/logic.ts"
+  ]
 }

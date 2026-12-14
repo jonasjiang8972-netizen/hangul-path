@@ -40,6 +40,8 @@ npm test           # 单元测试
 npm run typecheck  # 类型检查
 npm run validate   # 校验 content/ 下的课程内容
 npm run build      # 校验内容并构建到 dist/
+npm run server     # 启动本地服务（网站 + API + 本地数据库）
+npm run start      # = build + server
 ```
 
 ## 目录结构
@@ -63,7 +65,9 @@ src/
   domain/           纯逻辑：srs（FSRS）、quiz、exam（计分与出关）、lookup（点词查词）、
                     hangul（拼合、发音、相似度）、writing、hanja、progress
   data/             Dexie（IndexedDB）表、仓储函数、备份、后端客户端、同步
-worker/             可选后端（Cloudflare Worker + D1）：AI 批改、AI 陪练、同步
+backend/            后端共用：API 路由、鉴权、AI 调用、同步规则、数据库表结构（schema.sql）
+server/             本地一体化服务：静态网站 + API + 本地 SQLite（npm run server）
+worker/             同一套 API 的 Cloudflare Workers + D1 版本（可选）
   shared/           UI 组件、发音
 tests/              Vitest 单元测试
 ```
@@ -101,26 +105,28 @@ GOOGLE_TTS_API_KEY=你的Key npm run gen-audio
 
 **自有服务器（Nginx）**：把 `dist/` 放到站点目录，并配置 `try_files $uri /index.html;`。
 
-## 后端（可选：AI 批改、AI 陪练、多设备同步）
+## 本地服务与数据库（可选：多设备同步、AI 批改、AI 陪练）
 
-后端在 `worker/` 目录，是一个 Cloudflare Worker，调用 Anthropic Claude API，并用 D1 保存同步数据。不部署后端时，其余功能都能正常使用（写作改为对照范文自评）。
+不需要任何云服务。`server/` 是一个本地一体化服务：**网站 + API + 本地 SQLite 数据库**在一个 Node 进程里运行，数据库就是一个文件（默认 `data/hangul-path.db`），使用 Node 内置的 SQLite，无需另外安装数据库。
 
 ```bash
-cd worker
-npx wrangler d1 create hangul-path                       # 把返回的 database_id 填入 wrangler.toml
-npx wrangler d1 execute hangul-path --remote --file=schema.sql
-npx wrangler secret put APP_TOKEN                         # 自己生成一个足够长的随机字符串
-npx wrangler secret put ANTHROPIC_API_KEY                 # Anthropic API Key
-npx wrangler deploy
+cp .env.example .env      # 填写 APP_TOKEN（必填）和 ANTHROPIC_API_KEY（可选）
+npm run start             # 构建前端并启动，打开 http://127.0.0.1:8787
 ```
 
-部署后在网站的“我的 → 后端服务”填入 Worker 地址和 APP_TOKEN，点“测试连接”。建议在 `wrangler.toml` 的 `ALLOWED_ORIGIN` 填上你的网站地址；`AI_DAILY_LIMIT` 控制每日 AI 调用上限（默认 50 次）。API Key 只存在 Worker 的密钥里，前端不会接触到。
+之后在网站“我的 → 后端服务”里填入同一个 APP_TOKEN（地址留空），点“测试连接”，再点“立即同步”。
 
-同步的说明：卡片、课程进度等按“后写者胜”合并；复习日志、作答、模考、作文去重追加；学习日计数取最大值。错题本的删除不会同步。
+- **只在本机用**：保持 `HOST=127.0.0.1`。
+- **手机等同一局域网设备也要用**：把 `HOST` 改为 `0.0.0.0`，手机浏览器打开 `http://电脑的局域网IP:8787`；不在同一网络时，需要把服务部署到自己的服务器上，并配置 HTTPS（PWA 离线和麦克风录音要求 HTTPS）。
+- **备份**：停止服务后复制 `data/hangul-path.db` 即可；网站里的“导出备份”仍然可用。
+- **不配置 `ANTHROPIC_API_KEY`** 时同步照常可用，写作改为对照范文自评；配置后 Key 只保存在本机 `.env` 中，前端不会接触到。
+- 同步规则：卡片、课程进度等按“后写者胜”合并；复习日志、作答、模考、作文去重追加；学习日计数取最大值；错题本的删除不会同步。
+
+`worker/` 是同一套 API 的 Cloudflare Workers + D1 版本，只有想部署到 Cloudflare 时才需要，日常使用可以忽略。
 
 ## 数据与隐私
 
-学习记录默认只保存在当前浏览器的 IndexedDB 中。只有在你配置了自己的后端后，才会同步到你自己的 Cloudflare D1，并把作文、对话内容发送给 Claude API 处理。请定期在“我的 → 导出备份”保存一份 JSON。
+学习记录默认只保存在当前浏览器的 IndexedDB 中。只有在你启动了本地服务并填写令牌后，才会同步到你自己电脑上的 SQLite 文件；配置了 Anthropic API Key 时，作文和对话内容会发送给 Claude API 处理。请定期在“我的 → 导出备份”保存一份 JSON。
 
 ## 路线图
 

@@ -144,14 +144,14 @@ export default function MePage() {
       <h2 className="mt-8 mb-2 font-semibold">后端服务（可选）</h2>
       <Card className="mb-4 space-y-3">
         <p className="text-sm text-slate-600 dark:text-slate-300">
-          部署 worker/ 目录下的 Cloudflare Worker 后，可以使用 AI 写作批改、AI 陪练和多设备同步。地址形如 https://hangul-path-api.你的账号.workers.dev。
+          用 <code>npm run server</code> 在自己电脑或服务器上启动本地服务（网站 + API + 本地 SQLite 数据库）后，可以使用多设备同步、AI 写作批改和 AI 陪练。通过本地服务打开网站时，地址留空即可。
         </p>
         <label className="block">
-          <span className="text-sm">后端地址</span>
+          <span className="text-sm">后端地址（留空 = 当前网站）</span>
           <input
             value={settings.serverUrl}
             onChange={(e) => void saveSettings({ serverUrl: e.target.value.trim() })}
-            placeholder="https://…"
+            placeholder="例如 http://192.168.1.10:8787"
             className="mt-1 w-full rounded-lg bg-white px-3 py-2 ring-1 ring-slate-300 dark:bg-slate-800 dark:ring-slate-600"
           />
         </label>
@@ -168,7 +168,7 @@ export default function MePage() {
         <div className="flex flex-wrap gap-2">
           <Button
             variant="secondary"
-            disabled={!settings.serverUrl || busy}
+            disabled={busy}
             onClick={async () => {
               setServerMsg('');
               try {
@@ -182,7 +182,7 @@ export default function MePage() {
             测试连接
           </Button>
           <Button
-            disabled={!settings.serverUrl || !settings.serverToken || busy}
+            disabled={!settings.serverToken || busy}
             onClick={async () => {
               setBusy(true);
               setServerMsg('同步中…');
